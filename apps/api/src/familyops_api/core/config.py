@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[5]
@@ -17,6 +18,12 @@ class Settings(BaseSettings):
     postgres_password: str
     postgres_port: int = 5436
     postgres_host: str = "localhost"
+
+    jwt_secret_key: SecretStr
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 30
+    family_invitation_expire_hours: int = 72
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
