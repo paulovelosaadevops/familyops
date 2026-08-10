@@ -1,0 +1,254 @@
+:root {
+  --background: #090b0f;
+  --surface: rgba(20, 24, 31, 0.72);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f7f8fa;
+  --text-secondary: #9299a6;
+  --accent: #d7b879;
+  --success: #65d99b;
+  --danger: #ff7a7a;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--text-primary);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding: 48px 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(215, 184, 121, 0.07), transparent 28%),
+    linear-gradient(145deg, #080a0d 0%, #0d1015 55%, #080a0d 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1080px);
+  display: flex;
+  flex-direction: column;
+}
+
+.ambient {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.ambient-one {
+  width: 260px;
+  height: 260px;
+  top: -100px;
+  right: 12%;
+  background: rgba(215, 184, 121, 0.09);
+}
+
+.ambient-two {
+  width: 220px;
+  height: 220px;
+  bottom: -120px;
+  left: 8%;
+  background: rgba(97, 105, 122, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(215, 184, 121, 0.35);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: rgba(215, 184, 121, 0.06);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.brand-description {
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.hero {
+  max-width: 760px;
+  margin-top: 110px;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.hero h1 span {
+  color: #7f8794;
+}
+
+.hero-description {
+  max-width: 650px;
+  margin-top: 28px;
+  color: var(--text-secondary);
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.7;
+}
+
+.status-card {
+  margin-top: 70px;
+  padding: 26px;
+  border: 1px solid var(--surface-border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(22px);
+}
+
+.status-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-indicator-checking {
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(215, 184, 121, 0.6);
+}
+
+.status-indicator-online {
+  background: var(--success);
+  box-shadow: 0 0 18px rgba(101, 217, 155, 0.6);
+}
+
+.status-indicator-offline {
+  background: var(--danger);
+  box-shadow: 0 0 18px rgba(255, 122, 122, 0.6);
+}
+
+.status-title {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.status-message {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--surface-border);
+}
+
+.status-item {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  background: rgba(10, 12, 16, 0.88);
+}
+
+.status-item span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.status-item strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 28px;
+  padding-bottom: 20px;
+  color: #686f7b;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    padding: 28px 18px;
+  }
+
+  .hero {
+    margin-top: 76px;
+  }
+
+  .status-card {
+    margin-top: 52px;
+    padding: 20px;
+  }
+
+  .status-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+}
